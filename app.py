@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect, url_for, flash
+from flask import Flask, render_template, request, redirect, url_for, flash, jsonify
 import database
 import api_client
 from datetime import datetime, timedelta
@@ -20,7 +20,8 @@ def index():
         "municipio": request.args.get('municipio', '').strip(),
         "valor_min": request.args.get('valor_min', ''),
         "valor_max": request.args.get('valor_max', ''),
-        "me_epp": request.args.get('me_epp', '') # NOVO CAMPO
+        "me_epp": request.args.get('me_epp', ''),
+        "busca_detalhada": request.args.get('busca_detalhada', '') # Novo campo
     }
     
     tem_filtro = any(filtros.values())

@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agregador de Licitações - Multi-Fontes</title>
+    <title>Licitae - Agregador de Licitações</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <div class="container">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 20px; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px;">
             <div>
-                <h1 style="margin-bottom: 5px;">Agregador de Licitações</h1>
+                <h1 style="margin-bottom: 5px;">Licitae</h1>
                 <p class="subtitulo" style="margin-bottom: 0;">Ferramenta gratuita e sem fins lucrativos para iniciantes no mercado de licitações.</p>
             </div>
             <div style="display: flex; gap: 10px;">
@@ -27,9 +27,9 @@
             {% endif %}
         {% endwith %}
 
-        <form method="GET" class="form-filtros">
+        <form method="GET" class="form-filtros" id="form-busca">
             <div class="filtro-linha">
-                <input type="text" name="termo" placeholder="Palavra-chave no objeto..." value="{{ filtros.termo }}" class="input-largo">
+                <input type="text" name="termo" id="termo" placeholder="Palavra-chave no objeto..." value="{{ filtros.termo }}" class="input-largo">
                 <select name="categoria">
                     <option value="">Todas as Categorias</option>
                     <option value="aquisicao" {% if filtros.categoria == 'aquisicao' %}selected{% endif %}>Aquisição / Compra</option>
@@ -95,8 +95,15 @@
                 <input type="number" name="valor_min" placeholder="Valor Mínimo (R$)" value="{{ filtros.valor_min }}" step="0.01">
                 <input type="number" name="valor_max" placeholder="Valor Máximo (R$)" value="{{ filtros.valor_max }}" step="0.01">
                 <input type="hidden" name="buscar" value="1">
+                
+                <!-- NOVO CHECKBOX DE BUSCA DETALHADA -->
+                <label style="display: flex; align-items: center; gap: 5px; font-size: 13px; color: #8e44ad; font-weight: bold; cursor: pointer; white-space: nowrap;" title="A busca nos itens detalhados pode demorar mais tempo.">
+                    <input type="checkbox" name="busca_detalhada" id="busca_detalhada" {% if filtros.busca_detalhada == 'on' %}checked{% endif %}>
+                    Busca nos Itens (Demorada)
+                </label>
+                
                 <div class="filtro-acoes">
-                    <button type="submit" class="btn">Filtrar</button>
+                    <button type="submit" class="btn" id="btn-filtrar">Filtrar</button>
                     <a href="/" class="btn btn-secundario">Limpar</a>
                 </div>
             </div>
@@ -128,15 +135,18 @@
                             <small>{{ licitacao.municipio }} - {{ licitacao.uf }}</small>
                         </td>
                         <td>
-                            {% if filtros.termo %}
+                            {% if filtros.termo and filtros.termo.lower() in licitacao.objeto.lower() %}
                                 {% set texto_destacado = licitacao.objeto | replace(filtros.termo, "<strong>" ~ filtros.termo ~ "</strong>") %}
                                 {{ texto_destacado | safe }}
                             {% else %}
                                 {{ licitacao.objeto }}
+                                {% if filtros.termo %}
+                                    <br><span style="font-size: 11px; color: #8e44ad; font-weight: bold;">(Encontrado nos Itens)</span>
+                                {% endif %}
                             {% endif %}
                         </td>
                         <td style="white-space: nowrap;">{{ licitacao.valor }}</td>
-                        <td style="text-align: center; vertical-align: middle; width: 130px;">
+                        <td style="text-align: center; vertical-align: middle; width: 140px;">
                             <a href="{{ licitacao.link_edital }}" target="_blank" class="btn-tabela" style="margin-bottom: 5px; display: block; background: #2980b9;">Ver no PNCP</a>
                             <a href="{{ licitacao.link_google }}" target="_blank" class="btn-tabela" style="background: #e67e22; display: block; font-size: 11px;">Buscar no Google</a>
                         </td>
@@ -155,14 +165,11 @@
             </tbody>
         </table>
 
-        <!-- NOVO BLOCO ADICIONADO AQUI -->
         <div style="background: #eef2f7; padding: 20px; border-radius: 6px; margin-top: 30px; text-align: center;">
             <h3 style="color: #2c3e50; margin-top: 0;">Ainda tem dúvidas sobre os conceitos de licitação?</h3>
             <p style="color: #475569; margin-bottom: 15px;">Não sabe o que é UASG, Pregão ou Homologação? Acesse nosso guia básico.</p>
             <a href="{{ url_for('guia') }}" class="btn" style="background: #27ae60; font-size: 15px;">Acessar o Guia do Iniciante</a>
         </div>
-        <!-- FIM DO BLOCO -->
-
     </div>
 
     <script>
@@ -170,6 +177,9 @@
             const ufSelect = document.getElementById('uf-select');
             const municipioSelect = document.getElementById('municipio-select');
             const municipioAtual = "{{ filtros.municipio }}";
+            const form = document.getElementById('form-busca');
+            const btnFiltrar = document.getElementById('btn-filtrar');
+            const checkDetalhada = document.getElementById('busca_detalhada');
 
             function carregarMunicipios(uf) {
                 if (!uf) {
@@ -209,6 +219,19 @@
             if (ufSelect.value) {
                 carregarMunicipios(ufSelect.value);
             }
+
+            // Feedback visual e aviso para busca detalhada
+            form.addEventListener('submit', function(e) {
+                if (checkDetalhada.checked) {
+                    // Se for uma busca detalhada, avisa e muda o botão
+                    btnFiltrar.innerText = 'Buscando e lendo Itens...';
+                    btnFiltrar.style.background = '#8e44ad';
+                    btnFiltrar.disabled = true;
+                } else {
+                    btnFiltrar.innerText = 'Filtrando...';
+                    btnFiltrar.disabled = true;
+                }
+            });
         });
     </script>
 </body>
