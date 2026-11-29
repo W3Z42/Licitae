@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manual de Uso - Agregador de Licitações</title>
+    <title>Manual de Uso - Licitae</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
@@ -14,53 +14,55 @@
         </div>
 
         <h1>Manual de Uso da Ferramenta</h1>
-        <p class="subtitulo">Guia completo para extrair o máximo do Agregador de Licitações e garantir o acesso aos editais oficiais.</p>
+        <p class="subtitulo">Guia completo para extrair o máximo do Licitae e garantir o acesso aos editais oficiais.</p>
 
         <div style="background: #fff; padding: 30px; border-radius: 8px; border: 1px solid #e2e8f0; line-height: 1.6; color: #334155;">
             
             <h2 style="color: #2c3e50; border-bottom: 2px solid #ecf0f1; padding-bottom: 5px; margin-top: 0;">1. Como Realizar a Busca</h2>
-            <p>Na tela principal, você encontrará três linhas de filtros. Você pode usar apenas um ou combiná-los para refinar sua pesquisa:</p>
+            <p>Na tela principal, você encontrará filtros que podem ser combinados para refinar sua pesquisa:</p>
             <ul>
-                <li><strong>Palavra-chave:</strong> Onde você digita o produto ou serviço desejado (ex: "papel", "cadeira", "limpeza"). O sistema também entende sinônimos, então buscar por "computador" pode trazer resultados de "notebook".</li>
-                <li><strong>Categoria:</strong> Uma forma mais ampla de buscar. Em vez de digitar "cadeira", você pode selecionar "Aquisição / Compra" para ver tudo o que o governo está comprando.</li>
-                <li><strong>Apenas ME/EPP:</strong> Se sua empresa é uma Microempresa ou Empresa de Pequeno Porte, marque esta caixa. O sistema vai filtrar os editais que possuem benefícios exclusivos para esse porte.</li>
-                <li><strong>Modalidade:</strong> O "Pregão Eletrônico" é o mais comum e onde a disputa é mais acessível para iniciantes.</li>
-                <li><strong>Estado (UF) e Município:</strong> Selecione o estado e, automaticamente, o campo de município será liberado. Você pode buscar na sua cidade ou em todo o estado.</li>
-                <li><strong>Valor Mínimo e Máximo:</strong> Use esses campos para não perder tempo com licitações muito pequenas ou grandes demais para o seu negócio.</li>
+                <li><strong>Palavra-chave:</strong> Onde você digita o produto (ex: "cadeira"). O sistema entende sinônimos.</li>
+                <li><strong>Categoria, Modalidade, Estado e Município:</strong> Ajudam a restringir a região e o tipo de compra.</li>
+                <li><strong>Valor Mínimo e Máximo:</strong> Evita perder tempo com editais fora do seu porte financeiro.</li>
+                <li><strong>Datas (Publicação e Fim):</strong> Permite buscar editais publicados em um período específico ou que ainda estão abertos para receber propostas.</li>
+                <li><strong>Apenas ME/EPP:</strong> Marque esta caixa se sua empresa tem benefícios fiscais para garantir prioridade.</li>
+                <li><strong>Busca detalhada nos itens:</strong> (Caixa roxa). Ao marcar, o sistema varre não apenas o resumo, mas todos os itens do edital. <em>Atenção: Esta busca é mais precisa, mas pode demorar alguns segundos a mais.</em></li>
             </ul>
-            <p><em>Dica de Iniciante:</em> Se você não preencher nenhum filtro e apenas clicar em "Filtrar", o sistema trará as licitações mais recentes de todo o Brasil nos últimos 30 dias.</p>
 
             <h2 style="color: #2c3e50; border-bottom: 2px solid #ecf0f1; padding-top: 20px; padding-bottom: 5px;">2. Entendendo a Tabela de Resultados</h2>
-            <p>Cada linha da tabela representa uma licitação. As colunas mostram:</p>
             <ul>
-                <li><strong>Órgão / Local:</strong> Quem está comprando e a cidade/estado de onde o edital é.</li>
-                <li><strong>Objeto da Licitação:</strong> O resumo do que o governo quer comprar. A palavra que você buscou será destacada em negrito.</li>
-                <li><strong>Valor Estimado:</strong> O quanto o governo prevê gastar. Se estiver "Sigiloso / Não informado", o órgão optou por não divulgar o valor previamente (o que é permitido por lei).</li>
+                <li><strong>Órgão / Local e Datas:</strong> Mostram quem compra, onde, e os prazos (Publicação e Fim do recebimento).</li>
+                <li><strong>Objeto:</strong> O resumo do que o governo quer comprar. Se a palavra buscada estiver ali, ela ficará em negrito.</li>
+                <li><strong>(Encontrado nos Itens):</strong> Se esta tag roxa aparecer, significa que a palavra não estava no resumo, mas foi encontrada na descrição detalhada do produto.</li>
+                <li><strong>Valor Estimado:</strong> O orçamento previsto. "Sigiloso" significa que o governo não divulgou o valor.</li>
             </ul>
 
-            <h2 style="color: #2c3e50; border-bottom: 2px solid #ecf0f1; padding-top: 20px; padding-bottom: 5px;">3. Acessando o Edital (Botões de Ação)</h2>
-            <p>A parte mais importante da ferramenta: como chegar até o documento oficial. O sistema oferece duas rotas para garantir que você nunca fique sem acesso:</p>
+            <h2 style="color: #2c3e50; border-bottom: 2px solid #ecf0f1; padding-top: 20px; padding-bottom: 5px;">3. Botões de Ação (Como chegar ao Edital)</h2>
+            <p>Cada resultado oferece caminhos diferentes para você encontrar o documento:</p>
             
-            <div style="background: #f8fafc; border-left: 4px solid #2980b9; padding: 15px; margin-bottom: 15px;">
-                <strong style="color: #2980b9;">Opção Principal: Botão Azul ("Ver no PNCP")</strong>
-                <p style="margin-bottom: 0;">Este é o caminho oficial. Ele abre o link exato do edital no Portal Nacional de Contratações Públicas (PNCP), a fonte oficial do governo. Lá você lerá o objeto completo e baixará o arquivo PDF.</p>
+            <div style="background: #f8fafc; border-left: 4px solid #2980b9; padding: 15px; margin-bottom: 10px;">
+                <strong style="color: #2980b9;">Ver no PNCP (Azul)</strong>
+                <p style="margin-bottom: 0;">O caminho oficial e garantido. Abre a página exata do edital no Portal Nacional de Contratações Públicas.</p>
             </div>
 
-            <div style="background: #f8fafc; border-left: 4px solid #e67e22; padding: 15px;">
-                <strong style="color: #e67e22;">Acesso Alternativo: Botão Laranja ("Buscar no Google")</strong>
-                <p style="margin-bottom: 0;">Os portais do governo às vezes ficam lentos ou fora do ar. Se o botão azul der erro, clique no botão laranja. Ele fará uma busca inteligente na internet (com o número do edital e o nome do órgão) para tentar encontrar o documento em PDF em outros sites (como portais de transparência).</p>
+            <div style="background: #f8fafc; border-left: 4px solid #27ae60; padding: 15px; margin-bottom: 10px;">
+                <strong style="color: #27ae60;">Abrir Compras.gov (Verde)</strong>
+                <p style="margin-bottom: 0;">Abre o portal do Compras.gov.br. Como este portal não permite busca automática via link, use o botão <strong>"Copiar Nº"</strong> (localizado na coluna Objeto) e cole na barra de pesquisa do Compras.gov.br.</p>
             </div>
 
-            <h2 style="color: #2c3e50; border-bottom: 2px solid #ecf0f1; padding-top: 20px; padding-bottom: 5px;">4. O QR Code na Página do PNCP</h2>
-            <p>Quando você clicar no botão azul e abrir a página do edital no PNCP, repare que no canto superior direito da tela (geralmente ao lado do título do edital) existe um <strong>QR Code</strong>.</p>
-            <p><strong>Para que serve?</strong> Ele permite que você abra o edital no seu celular. Basta abrir a câmera do seu telefone e apontar para o código na tela do computador. É útil para mostrar o edital para um sócio ou funcionário durante uma reunião, ou até para consultar no galpão da empresa.</p>
+            <div style="background: #f8fafc; border-left: 4px solid #e67e22; padding: 15px; margin-bottom: 10px;">
+                <strong style="color: #e67e22;">Buscar no Google (Laranja)</strong>
+                <p style="margin-bottom: 0;">Se os portais oficiais falharem, este botão faz uma busca no Google usando o número do edital e o órgão, ajudando a encontrar o PDF em sites espelhos (portais de transparência).</p>
+            </div>
+            
+            <div style="background: #f8fafc; border-left: 4px solid #95a5a6; padding: 15px;">
+                <strong style="color: #7f8c8d;">Copiar Nº Edital (Cinza)</strong>
+                <p style="margin-bottom: 0;">Copia o número de controle único do edital para a sua área de transferência, para que você possa usá-lo em qualquer outro sistema.</p>
+            </div>
 
-            <h2 style="color: #2c3e50; border-bottom: 2px solid #ecf0f1; padding-top: 20px; padding-bottom: 5px;">5. Dicas e Limitações</h2>
-            <ul>
-                <li><strong>Busca por Resumo:</strong> A ferramenta pesquisa no resumo do objeto do edital. Se não encontrar o que procura, tente usar palavras mais genéricas (ex: "mobiliário" em vez de "cadeira").</li>
-                <li><strong>Sistema de Alertas:</strong> Utilize a área de alertas para cadastrar palavras-chave que você vende constantemente. O sistema guardará essas palavras para facilitar futuras buscas.</li>
-                <li><strong>Instabilidade Governamental:</strong> Como a ferramenta consome dados em tempo real do governo, a velocidade da busca pode variar dependendo do humor dos servidores do PNCP.</li>
-            </ul>
+            <h2 style="color: #2c3e50; border-bottom: 2px solid #ecf0f1; padding-top: 20px; padding-bottom: 5px;">4. O QR Code no PNCP</h2>
+            <p>Quando abrir um edital no PNCP (pelo botão azul), repare no <strong>QR Code</strong> no canto superior direito. Ele serve para você abrir o edital no celular (basta apontar a câmera), sendo útil para mostrar a proposta a um sócio ou conferir dados fora do escritório.</p>
+
         </div>
     </div>
 </body>

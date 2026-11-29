@@ -94,18 +94,24 @@
             <div class="filtro-linha">
                 <input type="number" name="valor_min" placeholder="Valor Mínimo (R$)" value="{{ filtros.valor_min }}" step="0.01">
                 <input type="number" name="valor_max" placeholder="Valor Máximo (R$)" value="{{ filtros.valor_max }}" step="0.01">
-                <input type="hidden" name="buscar" value="1">
                 
-                <!-- NOVO CHECKBOX DE BUSCA DETALHADA -->
-                <label style="display: flex; align-items: center; gap: 5px; font-size: 13px; color: #8e44ad; font-weight: bold; cursor: pointer; white-space: nowrap;" title="A busca nos itens detalhados pode demorar mais tempo.">
-                    <input type="checkbox" name="busca_detalhada" id="busca_detalhada" {% if filtros.busca_detalhada == 'on' %}checked{% endif %}>
-                    Busca nos Itens (Demorada)
-                </label>
+                <input type="date" name="data_inicial" value="{{ filtros.data_inicial }}" title="Data da Publicação (Início)">
+                <input type="date" name="data_final" value="{{ filtros.data_final }}" title="Término do Recebimento (Fim)">
+
+                <input type="hidden" name="buscar" value="1">
                 
                 <div class="filtro-acoes">
                     <button type="submit" class="btn" id="btn-filtrar">Filtrar</button>
                     <a href="/" class="btn btn-secundario">Limpar</a>
                 </div>
+            </div>
+            
+            <div style="margin-top: 5px; display: flex; flex-direction: column;">
+                <label style="display: flex; align-items: center; gap: 5px; font-size: 14px; color: #5e17eb; font-weight: bold; cursor: pointer;">
+                    <input type="checkbox" name="busca_detalhada" id="busca_detalhada" {% if filtros.busca_detalhada == 'on' %}checked{% endif %}>
+                    Busca detalhada nos itens
+                </label>
+                <span style="font-size: 11px; color: #5e17eb; margin-left: 22px;">(A busca avançada pode demorar alguns momentos)</span>
             </div>
         </form>
 
@@ -122,6 +128,7 @@
             <thead>
                 <tr>
                     <th>Órgão / Local</th>
+                    <th>Datas (Pub / Fim)</th>
                     <th>Objeto da Licitação</th>
                     <th>Valor Estimado</th>
                     <th>Ação</th>
@@ -134,26 +141,42 @@
                             <b>{{ licitacao.orgao }}</b><br>
                             <small>{{ licitacao.municipio }} - {{ licitacao.uf }}</small>
                         </td>
+                        <td style="white-space: nowrap; font-size: 12px;">
+                            <b>Pub:</b> {{ licitacao.data_pub }}<br>
+                            <b>Fim:</b> {{ licitacao.data_abertura_fim }}
+                        </td>
                         <td>
+                            <!-- OBJETO DA LICITAÇÃO E BOTÃO COPIAR -->
                             {% if filtros.termo and filtros.termo.lower() in licitacao.objeto.lower() %}
                                 {% set texto_destacado = licitacao.objeto | replace(filtros.termo, "<strong>" ~ filtros.termo ~ "</strong>") %}
                                 {{ texto_destacado | safe }}
                             {% else %}
                                 {{ licitacao.objeto }}
-                                {% if filtros.termo %}
-                                    <br><span style="font-size: 11px; color: #8e44ad; font-weight: bold;">(Encontrado nos Itens)</span>
-                                {% endif %}
                             {% endif %}
+                            
+                            {% if licitacao.encontrado_nos_itens %}
+                                <br><span class="texto-roxo-escuro" style="font-size: 12px;">(Encontrado nos Itens)</span>
+                            {% endif %}
+
+                            <div style="margin-top: 8px; border-top: 1px dashed #ccc; padding-top: 5px; display: flex; align-items: center; gap: 10px;">
+                                <span style="font-size: 11px; color: #666;">Nº do Edital: <b>{{ licitacao.id }}</b></span>
+                                <button type="button" class="btn-copiar" data-num="{{ licitacao.id }}" style="background: #95a5a6; color: white; border: none; border-radius: 4px; padding: 3px 8px; font-size: 10px; cursor: pointer;">
+                                    Copiar Nº
+                                </button>
+                            </div>
                         </td>
                         <td style="white-space: nowrap;">{{ licitacao.valor }}</td>
-                        <td style="text-align: center; vertical-align: middle; width: 140px;">
+                        <td style="text-align: center; vertical-align: middle; width: 150px;">
                             <a href="{{ licitacao.link_edital }}" target="_blank" class="btn-tabela" style="margin-bottom: 5px; display: block; background: #2980b9;">Ver no PNCP</a>
+                            
+                            <a href="https://www.gov.br/compras/pt-br/acesso-a-informacao/consulta-detalhada" target="_blank" class="btn-tabela" style="background: #27ae60; display: block; font-size: 11px; margin-bottom: 5px;">Abrir Compras.gov</a>
+                            
                             <a href="{{ licitacao.link_google }}" target="_blank" class="btn-tabela" style="background: #e67e22; display: block; font-size: 11px;">Buscar no Google</a>
                         </td>
                     </tr>
                 {% else %}
                     <tr>
-                        <td colspan="4" class="vazio">
+                        <td colspan="5" class="vazio">
                             {% if tem_filtro %}
                                 Nenhuma licitação encontrada com esses filtros.
                             {% else %}
@@ -220,15 +243,32 @@
                 carregarMunicipios(ufSelect.value);
             }
 
-            // Feedback visual e aviso para busca detalhada
+            // Lógica do botão de copiar o número do edital
+            const botoesCopiar = document.querySelectorAll('.btn-copiar');
+            botoesCopiar.forEach(botao => {
+                botao.addEventListener('click', function() {
+                    const numEdital = this.getAttribute('data-num');
+                    navigator.clipboard.writeText(numEdital).then(() => {
+                        const textoOriginal = this.innerText;
+                        this.innerText = 'Copiado!';
+                        this.style.background = '#27ae60';
+                        setTimeout(() => {
+                            this.innerText = textoOriginal;
+                            this.style.background = '#95a5a6';
+                        }, 2000);
+                    }).catch(err => {
+                        alert('Erro ao copiar: ' + err);
+                    });
+                });
+            });
+
             form.addEventListener('submit', function(e) {
                 if (checkDetalhada.checked) {
-                    // Se for uma busca detalhada, avisa e muda o botão
                     btnFiltrar.innerText = 'Buscando e lendo Itens...';
                     btnFiltrar.style.background = '#8e44ad';
                     btnFiltrar.disabled = true;
                 } else {
-                    btnFiltrar.innerText = 'Filtrando...';
+                    btnFiltrar.innerText = 'Filtrar...';
                     btnFiltrar.disabled = true;
                 }
             });
